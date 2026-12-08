@@ -1,11 +1,8 @@
 # chassis releases
 
-Signed macOS releases of [chassis](https://github.com/brianebert/chassis),
-a peer-to-peer application runtime that powers the
-chassis.engineering/nobody.news network. The source is at
-[brianebert/chassis](https://github.com/brianebert/chassis), and each
-release names the `v0.0.N` tag it was built from. This repo holds only the
-built, downloadable release files. More at
+The source is at [brianebert/chassis](https://github.com/brianebert/chassis),
+and each release names the `v0.0.N` tag it was built from. This repo holds
+only the built, downloadable release files. More at
 [chassis.engineering](https://chassis.engineering).
 
 ## Install
