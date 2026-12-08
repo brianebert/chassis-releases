@@ -1,9 +1,12 @@
 # chassis releases
 
-Prebuilt macOS installer releases for [chassis](https://chassis.engineering) —
-a small P2P document-and-payments sidecar that powers the
-chassis.engineering/nobody.news network. Source lives in a private repo;
-this repo holds only built, downloadable release artifacts.
+Signed macOS releases of [chassis](https://github.com/brianebert/chassis),
+a peer-to-peer application runtime that powers the
+chassis.engineering/nobody.news network. The source is at
+[brianebert/chassis](https://github.com/brianebert/chassis), and each
+release names the `v0.0.N` tag it was built from. This repo holds only the
+built, downloadable release files. More at
+[chassis.engineering](https://chassis.engineering).
 
 ## Install
 
@@ -25,9 +28,10 @@ tar -xzf /tmp/chassis-macos.tar.gz -C /tmp
 This joins your Mac to the shared chassis.engineering/nobody.news network:
 an Apple Silicon (arm64) binary, supervised by `launchd`, listening on
 port 4919 by default (pass a different port as the first argument). It
-grants write access to the network's shared app registry — the same
-access every sidecar in the fleet already has. Intel Macs aren't
-supported in this build.
+reads the network's shared root document; listing an app there for others
+is paid publishing (see
+[PUBLISHING-DESIGN.md](https://github.com/brianebert/chassis/blob/main/PUBLISHING-DESIGN.md)).
+Intel Macs aren't supported in this build.
 
 To stop it later: `launchctl bootout gui/$(id -u)/engineering.chassis.sidecar-4919`
 (a bare `kill` will just get respawned — the installer explains why in its
@@ -43,3 +47,9 @@ To update a terminal install: `~/Library/Application\ Support/chassis/install-ch
 (`--check-update` only reports). From v8 on, `--update` refuses a binary
 that isn't signed by that team. An install on v7 or earlier runs its old
 updater once, so that one step isn't checked.
+
+## Issues
+
+Report problems at [brianebert/chassis](https://github.com/brianebert/chassis/issues).
+For anything that puts a chassis's keys, wallet or documents at risk, report
+privately instead: see its [SECURITY.md](https://github.com/brianebert/chassis/blob/main/SECURITY.md).
